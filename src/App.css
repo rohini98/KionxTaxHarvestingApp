@@ -1,0 +1,245 @@
+.App {
+  background-color: #F0F2F5;
+  height: 100vh;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: left;
+  padding: 15px;
+  background-color: white;
+
+}
+
+.content {
+  display: flex;
+  justify-content: left;
+  padding-left: 15px;
+
+
+}
+
+.App-logo {
+  height: 5vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+
+  text-size-adjust: inherit;
+  font-weight: normal;
+  font-size: large;
+}
+
+.disclaimer {
+  border: 2px solid blue;
+  margin: 15px;
+  border-radius: 5px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.disclaimer summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  list-style: none;
+  white-space: nowrap;
+  /* ✅ prevents text wrapping */
+}
+
+/* ✅ removes default browser arrow */
+.disclaimer summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclaimer summary::marker {
+  display: none;
+}
+
+.disclaimer-body {
+  padding: 0 15px 12px 15px;
+  font-size: 14px;
+  color: #444;
+  border-top: 1px solid #ddd;
+}
+
+.cards {
+  display: flex;
+
+  padding: 15px;
+  gap: 15px;
+  /* min-height: 300px; */
+}
+
+.pre-harvest {
+  flex: 1;
+  background-color: white;
+  /* width: 600px;
+  height: 300px; */
+  display: flex;
+  padding-left: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.pre-harvest:hover {
+  box-shadow: 0 4px 8px rgb(122, 109, 109);
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+}
+
+.after-harvest {
+  flex: 1;
+  background-color: #2979FF !important;
+  /* width: 600px;
+  height: 300px; */
+  display: flex;
+  padding-left: 15px;
+  color: white !important;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.after-harvest:hover {
+  box-shadow: 0 4px 8px rgb(122, 109, 109);
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+}
+
+table {
+  font-weight: lighter;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  cell-spacing: 10px;
+  padding: 10px;
+  max-width: 100%;
+}
+
+th {
+  text-align: left;
+  padding: 10px;
+}
+
+.first-data {
+  margin-right: 15px;
+}
+
+.capt-data {
+  width: 300px;
+}
+
+.holdings-card {
+  margin: 15px;
+}
+
+th {
+  font-size: 20px;
+}
+
+.holdings-body-data {
+  font-weight: 500;
+  font-family: DM Sans, sans-serif;
+  font-size: 15px;
+
+}
+
+.sub-text {
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 2px
+}
+
+img {
+  height: 25px;
+  ;
+}
+
+.coin-name {
+  padding-left: 10px;
+}
+
+.holdings-header {
+  background-color: #F0F2F5;
+}
+
+.amount {
+  color: green;
+  font-weight: 500;
+}
+
+.negative {
+  color: red;
+  font-weight: 500;
+}
+
+.holdings-body:hover {
+  background-color: #E8EDEE;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgb(122, 109, 109);
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+}
+
+
+tr:has(input[type="checkbox"]:checked) {
+  background-color: #8dd8e1;
+}
+
+.pagination {
+  display: flex;
+  justify-content: right;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  width: 100%;
+}
+
+.Save-msg {
+  font-size: 20px;
+  color: #fff;
+  text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e, 0 0 40px #ff005e, 0 0 80px #ff005e;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e, 0 0 40px #ff005e, 0 0 80px #ff005e;
+  }
+
+  100% {
+    text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff, 0 0 80px #00d4ff, 0 0 160px #00d4ff;
+  }
+}

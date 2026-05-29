@@ -248,7 +248,7 @@ function App() {
 
                 {paginatedHoldings?.map((holding, index) => (
                   <tr key={index} className="holdings-body">
-                    <td><Checkbox checked={checkedAssets.includes(holding.coinName)} onChange={() => {
+                    <td data-label="Select"><Checkbox checked={checkedAssets.includes(holding.coinName)} onChange={() => {
                       if (checkedAssets.includes(holding.coinName)) {
                         setCheckedAssets(checkedAssets.filter(coinName => coinName !== holding.coinName));
                       } else {
@@ -256,7 +256,7 @@ function App() {
                       }
 
                     }} /></td>
-                    <td>
+                    <td data-label="Asset">
                       <div className="asset">
                         <img src={holding.logo} alt={holding.coin} />
 
@@ -265,32 +265,32 @@ function App() {
 
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Holdings">
                       <span className="total-holding">{holding.totalHolding.toLocaleString('en-IN', {
                         minimumFractionDigits: 3,
                         maximumFractionDigits: 3
                       })} {holding.coin}</span>
                       <div className="rate sub-text" >${holding.currentPrice.toFixed(3)}/{holding.coin}</div>
                     </td>
-                    <td>${(holding.currentPrice * holding.totalHolding).toLocaleString('en-IN', {
+                    <td data-label="Total Value">${(holding.currentPrice * holding.totalHolding).toLocaleString('en-IN', {
                       minimumFractionDigits: 3,
                       maximumFractionDigits: 3
                     })}</td>
-                    <td>
+                    <td data-label="Short-term">
                       <span className={holding.stcg.gain >= 0 ? 'amount' : 'negative'}>${(holding.stcg.gain + holding.stcg.balance).toLocaleString('en-IN', {
                         minimumFractionDigits: 3,
                         maximumFractionDigits: 3
                       })}</span>
                       <div className="sub-unit sub-text">{holding.stcg.balance.toFixed(3)} {holding.coin}</div>
                     </td>
-                    <td>
+                    <td data-label="Long-term">
                       <span className={holding.ltcg.gain >= 0 ? 'amount' : 'negative'}>${(holding.ltcg.gain + holding.ltcg.balance).toLocaleString('en-IN', {
                         minimumFractionDigits: 3,
                         maximumFractionDigits: 3
                       })}</span>
                       <div className="sub-unit sub-text">{holding.ltcg.balance.toFixed(3)} {holding.coin}</div>
                     </td>
-                    <td>{checkedAssets.includes(holding.coinName) ? `${holding.totalHolding.toLocaleString('en-IN', {
+                    <td data-label="Amount to Sell">{checkedAssets.includes(holding.coinName) ? `${holding.totalHolding.toLocaleString('en-IN', {
                       minimumFractionDigits: 3,
                       maximumFractionDigits: 3
                     })}${holding.coin}` : '-'}</td>

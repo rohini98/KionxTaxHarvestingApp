@@ -91,6 +91,7 @@
   padding: 15px;
   gap: 15px;
   /* min-height: 300px; */
+  flex-wrap: wrap;
 }
 
 .pre-harvest {
@@ -118,14 +119,19 @@
   height: 300px; */
   display: flex;
   padding-left: 15px;
-  color: white !important;
+  color: black !important;
   font-size: 20px;
   font-weight: bold;
   border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(41, 121, 255, 0.25), 
+              0 2px 8px rgba(0, 0, 0, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .after-harvest:hover {
-  box-shadow: 0 4px 8px rgb(122, 109, 109);
+  box-shadow: 0 10px 24px rgba(41, 121, 255, 0.35), 
+              0 4px 12px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translateY(-4px);
   transition: all 0.2s ease;
 }
@@ -241,5 +247,282 @@ tr:has(input[type="checkbox"]:checked) {
 
   100% {
     text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff, 0 0 80px #00d4ff, 0 0 160px #00d4ff;
+  }
+}
+
+/* Responsive adjustments */
+/* Large screens (default): cards side-by-side */
+.cards {
+  display: flex;
+  padding: 15px;
+  gap: 15px;
+  flex-wrap: nowrap;
+}
+
+.pre-harvest,
+.after-harvest {
+  flex: 1;
+  min-width: 0;
+}
+
+.holdings-card {
+  margin: 15px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Medium screens: full width cards, stacked vertically */
+@media (max-width: 768px) {
+  .cards {
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .pre-harvest,
+  .after-harvest {
+    flex: 0 0 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-bottom: 0;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  .content {
+    padding-left: 12px;
+  }
+
+  .header {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .App-logo {
+    height: 6vmin;
+  }
+
+  .disclaimer summary {
+    font-size: 14px;
+  }
+}
+
+/* Small screens: adjust typography and spacing */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .App-link {
+    font-size: 14px;
+  }
+
+  .disclaimer summary {
+    font-size: 13px;
+  }
+
+  .pre-harvest,
+  .after-harvest {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 16px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  th {
+    font-size: 16px;
+  }
+
+  td {
+    padding: 8px;
+  }
+}
+
+/* Mobile Card Layout for Holdings Table */
+@media (max-width: 768px) {
+  table {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    gap: 12px;
+  }
+
+  tr.holdings-header {
+    display: none;
+  }
+
+  tr.holdings-body {
+    transition: all 0.3s ease;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  tr.holdings-body:hover {
+    box-shadow: 0 4px 16px rgba(41, 121, 255, 0.15);
+    transform: translateY(-2px);
+    background-color: #f9fbff;
+  }
+
+  td {
+    display: block;
+    padding: 0;
+    border: none;
+    max-width: 100%;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Checkbox cell - spans first row, placed at top-left */
+  td:first-child {
+    grid-row: 1 / 2;
+    grid-column: 1;
+    align-self: start;
+    padding: 0;
+  }
+
+  td:first-child::before {
+    display: none;
+  }
+
+  /* Asset cell - spans first row, placed next to checkbox */
+  td:nth-child(2) {
+    grid-row: 1 / 2;
+    grid-column: 2;
+    align-self: start;
+  }
+
+  td:nth-child(2)::before {
+    display: none;
+  }
+
+  /* All other cells span full width */
+  td:nth-child(n+3) {
+    grid-column: 1 / -1;
+  }
+
+  /* Asset cell - display logo and name properly */
+  .asset {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .asset img {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .coin-name {
+    padding-left: 0;
+    font-weight: 600;
+    font-size: 16px;
+    color: #000;
+  }
+
+  .ticker {
+    font-size: 12px;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  /* Amount cells styling */
+  .amount,
+  .negative {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .amount {
+    color: #10b981;
+  }
+
+  .negative {
+    color: #ef4444;
+  }
+
+  .sub-unit {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  .sub-text {
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+  }
+
+  .rate {
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* Content grouping */
+  td .total-holding {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+}
+
+/* Extra small screens - further optimize */
+@media (max-width: 380px) {
+  tr {
+    padding: 12px;
+  }
+
+  td {
+    gap: 8px;
+  }
+
+  .asset {
+    gap: 8px;
+  }
+
+  .coin-name {
+    font-size: 14px;
+  }
+
+  .amount,
+  .negative {
+    font-size: 14px;
   }
 }
